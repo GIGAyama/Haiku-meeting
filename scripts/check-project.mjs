@@ -182,6 +182,23 @@ const RULES = [
     },
   },
   {
+    id: '貼り付けの手順に、外枠が読むファイルが全部のっている',
+    why: '1つでも書きもれると、手順どおりに入れた先生の画面が開かない',
+    // 2026-08-28 に書体（fonts）を足したあと、手順は「HTML を4つ」のままだった。
+    // この手順を使うのは、コピーを禁じられている学校の先生だけなので、気づきにくい。
+    check: (files) => {
+      const inner = [...get(files, 'app-shell.html').matchAll(/include\(\s*'([^']+)'\s*\)/g)].map((m) => m[1]);
+      if (!inner.length) return { ok: false, detail: 'app-shell.html から include() を読み取れない' };
+      const need = ['app-shell', ...inner];
+      const lacks = ['README.md', 'MANUAL.md', 'docs/copy-distribution.md'].flatMap((p) => {
+        const text = readFileSync(join(ROOT, p), 'utf8');
+        return need.filter((name) => !text.includes('`' + name + '`')).map((name) => `${p} に ${name} が無い`);
+      });
+      return { ok: lacks.length === 0, detail: lacks.join(' / ') || `HTML ${need.length} つ` };
+    },
+    break: (files) => { files.get('app-shell.html').clean += "\n<?!= include('new-file'); ?>"; },
+  },
+  {
     id: '100vh を単独で使っていない',
     why: 'モバイルのアドレスバー分だけはみ出し、下のボタンが押せなくなる',
     // ⚠️ @supports not (height: 100dvh) の中の 100vh は正しいフォールバック。

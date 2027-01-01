@@ -202,7 +202,7 @@
       <p><strong>コピーできないときは、貼り付けでも入ります。</strong>
         学校のポリシーで、外部のファイルのコピーが禁じられていることがあります。
         その場合は、<a href="https://github.com/GIGAyama/Haiku-meeting#readme" rel="noopener">README の「B. ファイルを貼り付ける」</a>
-        をご覧ください。<code>code.gs</code> と HTML 4つを Apps Script に貼る手順で、
+        をご覧ください。<code>code.gs</code> と HTML 6つを Apps Script に貼る手順で、
         入るものは同じです。</p>
     </div>
 
@@ -229,13 +229,13 @@
         <tbody>
           <tr>
             <th>フィルタリングで通すもの</th>
-            <td data-label="このアプリの場合">アプリ本体が置かれる <code>script.google.com</code> だけです。
-              見た目のために和風の書体（Google Fonts）とタブの絵を読みますが、どちらも届かなくても動きます。</td>
+            <td data-label="このアプリの場合">アプリ本体が置かれる <code>script.google.com</code> と
+              <code>googleusercontent.com</code> です。ほかに、タブに出る小さな絵を <code>drive.google.com</code> から読みますが、届かなくても動きます。</td>
           </tr>
           <tr>
             <th>画面を作る部品</th>
-            <td data-label="このアプリの場合">外から読み込みません。必要なものは全部アプリの中に持っています。
-              校内のフィルタリングで配信元が塞がれても画面は出ます。最初に読み込む量はあわせて 256 キロバイトほどです。</td>
+            <td data-label="このアプリの場合">外から読み込みません。和風の書体も、必要なものは全部アプリの中に持っています。
+              校内のフィルタリングで配信元が塞がれても画面は出ます。最初に読み込む量は、書体も入れて 620 キロバイトほどです。</td>
           </tr>
           <tr>
             <th>データの置き場所</th>
